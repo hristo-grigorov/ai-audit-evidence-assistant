@@ -1,0 +1,4 @@
+DOCUMENT: ACCESS-REVIEW-001 | Synthetic scenario | Package SYN-001
+[AR-01] November access review completed: 2026-11-20.
+[AR-02] Control owner: Reviewer A (fictional role identifier). Signed: 2026-11-21.
+[AR-03] Review outcome: reviewed all sampled active user accounts; one stale account routed for removal.

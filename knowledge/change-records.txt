@@ -1,0 +1,4 @@
+DOCUMENT: CHANGE-RECORDS-001 | Synthetic scenario | Package SYN-001
+[CH-01] Change CHG-101: approved 2026-11-04 09:00; production deployment 2026-11-04 15:00.
+[CH-02] Change CHG-102: production deployment 2026-11-12 10:00; approval recorded 2026-11-12 16:00.
+[CH-03] The above two records constitute the complete sample for this exercise.

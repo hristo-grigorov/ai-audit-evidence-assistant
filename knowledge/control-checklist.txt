@@ -1,0 +1,8 @@
+DOCUMENT: CONTROL-CHECKLIST-001 | Synthetic scenario | Package SYN-001
+Review period: 2026-11-01 through 2026-11-30, inclusive.
+[CL-01] C-01 Access review: Evidence must show the November access review was completed and signed by the control owner during the review period.
+[CL-02] C-02 Backup restoration test: Evidence must include a November restoration test result with date and outcome. A backup completion log alone does not satisfy this control.
+[CL-03] C-03 Change approval: All sampled production changes must have a recorded approval before deployment. An explicit deployment before approval is an exception.
+[CL-04] C-04 Vendor security review: A completed review record for vendor Fable Systems must state approval status. If authoritative records conflict and neither is superseded, status is UNCERTAIN pending owner confirmation.
+[CL-05] Status definitions: EVIDENCE_PRESENT = supplied evidence satisfies the checklist criterion; MISSING = required evidence absent from supplied package; EXCEPTION = evidence shows criterion not met; UNCERTAIN = conflict or insufficient clarity prevents classification.
+[CL-06] All outputs are drafts for human review; evidence status is not an audit opinion.
