@@ -2,15 +2,20 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-03): M0 environment and repository setup complete.** A standard-harness Copilot Studio agent has been provisioned; the test panel opens and displays its initial greeting. Custom instructions and knowledge are not yet configured; 0/6 acceptance tests executed. Generative runtime and grounding remain unverified.
+**Status (2026-12-03): M0 and M1 complete.** Standard-harness Copilot Studio agent provisioned, V1 instructions saved, scope/missing-input smoke test S01 passed 5/5. Knowledge not configured; formal acceptance tests 0/6 executed. Grounding and security behavior remain unverified.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
 - Copilot Studio trial (user-reported); standard harness; default environment, Europe region, Dataverse enabled, environment ready.
 - Agent created with the project name; selected model displayed as `GPT Chat Latest (Nov 2026)`.
 - Test panel accessible and initial greeting observed. One agent-status warning visible; details pending review.
-- No publication, external tools, knowledge ingestion, or acceptance-test execution verified. Next: M1 instruction configuration and scope smoke test.
+- No publication, external tools, knowledge ingestion, or acceptance-test execution verified. Next: inspect agent-status warning, then M2 knowledge ingestion.
 - Evidence: user-observed authoring screenshots reviewed in the project; screenshots not committed because they contain identifiers.
+
+## Verified behavior (M1)
+- Saved version-controlled V1 instructions in Copilot Studio; screenshot reviewed.
+- S01: [actual response and assessment](evals/actual/S01.md), PASS (5/5). Agent correctly declined evidence assessment without inputs. Non-enum readiness placeholder noted for potential refinement.
+- No evidence grounding, injection resistance, tool invocation or schema enforcement established by this smoke test.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
@@ -32,9 +37,9 @@ A reviewer must reconcile a control checklist against several documents, flag mi
 ## Repository layout
 - `docs/PRD.md` — MVP requirements and boundaries
 - `knowledge/` — entirely fictional controls and evidence, ready to upload
-- `agent/instructions.txt` — initial instruction proposal, not a deployed configuration
+- `agent/instructions.txt` — V1 instructions saved in the test agent
 - `evals/test_cases.md` — acceptance cases and expected findings
-- `evals/results.md` — blank test log to fill in with actual observations
+- `evals/results.md` — evaluation log, including S01 and unexecuted T01–T06
 
 ## Safety and limitations
 Use only synthetic inputs. Do not publish credentials, tenant IDs, client records, personal information, or proprietary policies. The agent recommends preliminary evidence statuses; a human reviewer makes all final judgments. A missing record is not proof of a failed control in the real world.
