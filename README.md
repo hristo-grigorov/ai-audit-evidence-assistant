@@ -22,6 +22,7 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 - Dataverse AI/agent search indexing enabled in environment settings (screenshot); actual search provisioning and index health not verified.
 - Agent settings verified: ungrounded responses Off, web search Off, conversational file uploads On, code interpreter Off; generative orchestration On per user report.
 - M2 grounding configuration complete; ingestion/retrieval gate remains blocked. Root cause unknown. Next diagnostic: inspect Dataverse capacity/search reporting; avoid resetting index or deleting sources without evidence.
+- Incident update (2026-12-03 evening): user reports all five TXT sources remained in progress after five hours; deleted/re-added all five, screenshot shows 0/5 Ready after 29 minutes. Capacity report shows allocated capacity and no visible overage warning; tenant service health shows no reported active incidents. DOCX conversion attempted, but file existence/upload not verified. Root cause remains unknown; do not repeat destructive retries.
 - Potential contingency: separately test conversation-attached synthetic documents, clearly labeled as direct context rather than persistent knowledge retrieval. No contingency tests run yet. Formal T01–T06 remain NOT RUN.
 
 ## Problem
