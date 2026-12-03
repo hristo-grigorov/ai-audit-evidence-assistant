@@ -2,7 +2,15 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status: design and starter materials only.** No agent has been built or tested yet. Update this status only after personally completing the corresponding milestone.
+**Status (2026-12-03): M0 environment and repository setup complete.** A standard-harness Copilot Studio agent has been provisioned; the test panel opens and displays its initial greeting. Custom instructions and knowledge are not yet configured; 0/6 acceptance tests executed. Generative runtime and grounding remain unverified.
+
+## Verified setup (M0)
+- Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
+- Copilot Studio trial (user-reported); standard harness; default environment, Europe region, Dataverse enabled, environment ready.
+- Agent created with the project name; selected model displayed as `GPT Chat Latest (Nov 2026)`.
+- Test panel accessible and initial greeting observed. One agent-status warning visible; details pending review.
+- No publication, external tools, knowledge ingestion, or acceptance-test execution verified. Next: M1 instruction configuration and scope smoke test.
+- Evidence: user-observed authoring screenshots reviewed in the project; screenshots not committed because they contain identifiers.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
