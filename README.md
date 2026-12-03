@@ -8,8 +8,8 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
 - Copilot Studio trial (user-reported); standard harness; default environment, Europe region, Dataverse enabled, environment ready.
 - Agent created with the project name; selected model displayed as `GPT Chat Latest (Nov 2026)`.
-- Test panel accessible and initial greeting observed. One agent-status warning visible; details pending review.
-- No publication, external tools, knowledge ingestion, or acceptance-test execution verified. Next: inspect agent-status warning, then M2 knowledge ingestion.
+- Test panel accessible and initial greeting observed. One agent-status warning identified on 2026-12-03: no native evaluation has been run; quality warning, non-blocking for draft development. Native evaluation planned for M4 if available.
+- No publication, external tools, knowledge ingestion, or acceptance-test execution verified. Next: M2 knowledge ingestion and grounding configuration.
 - Evidence: user-observed authoring screenshots reviewed in the project; screenshots not committed because they contain identifiers.
 
 ## Verified behavior (M1)
