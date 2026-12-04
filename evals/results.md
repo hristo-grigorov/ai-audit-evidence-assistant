@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7). Formal acceptance suite T01â€“T06: NOT RUN.
+Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite T01â€“T06: NOT RUN.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -14,7 +14,7 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7). Formal acceptance suite T01â€
 ## Implementation evidence
 - Agent creation: complete; standard harness, test panel accessible (M0)
 - V1 instructions saved; actual generative response observed (M1)
-- Knowledge uploads: five TXT files Ready; diagnostic DOCX removed per user report; G01 retrieval verified; configuration recheck and G02 pending
+- Knowledge uploads: five TXT files Ready; diagnostic DOCX removed; G01 and G02 retrieval verified; G02 snapshot confirms five file components and grounding settings; M2 complete
 - Agent tool/flow: not done
 - Human approval automation: not done
 - Demo recording: not done
@@ -24,4 +24,5 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7). Formal acceptance suite T01â€
 | ID | Date | Result | Notes |
 |---|---|---|---|
 | S01 | 2026-12-03 | PASS (5/5) | [Actual transcript and assessment](actual/S01.md). No knowledge configured. Non-enum readiness placeholder noted; no fabricated findings. |
-| G01 | 2026-12-04 | Functional PASS (7/7) | [Actual output and sanitized diagnostics](actual/G01.md). Five searched, three returned, two cited. Configuration discrepancy remains open. |
+| G01 | 2026-12-04 | Functional PASS (7/7) | [Actual output and sanitized diagnostics](actual/G01.md). Five searched, three returned, two cited. Earlier configuration discrepancy resolved in G02 snapshot; see G02 record. |
+| G02 | 2026-12-04 | PASS (7/7) | [Actual output and sanitized diagnostics](actual/G02.md). Two searches, first missed backup log, second recovered it; both final citations valid; configuration recheck passed. |
