@@ -2,14 +2,14 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-04): M0 and M1 complete; M2 ingestion recovered and first grounded review passed.** V1 instructions; S01 PASS 5/5; G01 functional PASS 7/7 with actual Dataverse retrieval observed. G02 and configuration discrepancy verification pending; formal acceptance tests 0/6 executed.
+**Status (2026-12-04): M0–M2 complete.** V1 instructions; S01 PASS 5/5; G01 and G02 PASS 7/7 each, with Dataverse retrieval observed. Five synthetic sources ready; grounding configuration verified in G02 snapshot. Next: M3 full package review. Formal acceptance tests 0/6 executed.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
 - Copilot Studio trial (user-reported); standard harness; default environment, Europe region, Dataverse enabled, environment ready.
 - Agent created with the project name; selected model displayed as `GPT Chat Latest (Nov 2026)`.
 - Test panel accessible and initial greeting observed. One agent-status warning identified on 2026-12-03: no native evaluation has been run; quality warning, non-blocking for draft development. Native evaluation planned for M4 if available.
-- No publication, external tools, knowledge ingestion, or acceptance-test execution verified. Next: M2 knowledge ingestion and grounding configuration.
+- At M0, no publication, external tools, knowledge ingestion, or acceptance-test execution verified.
 - Evidence: user-observed authoring screenshots reviewed in the project; screenshots not committed because they contain identifiers.
 
 ## Verified behavior (M1)
@@ -33,7 +33,12 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 ### G01 grounded access review (2026-12-04)
 - [Actual output and sanitized snapshot analysis](evals/actual/G01.md): functional PASS 7/7, five sources searched, three returned, two cited; no search errors; retrieval step 0.76 s. No attachments.
 - User reports diagnostic DOCX removed and UI settings verified. Snapshot includes historical/duplicate component records and flags that appear inconsistent with reported UI settings; runtime mapping unverified. Recheck UI and test external-scope behavior. Actual G01 trace used only the five intended TXT sources.
-- Raw snapshot kept out of GitHub to avoid disclosure of internal identifiers. M2 remains open pending C-02 and configuration recheck.
+- Raw snapshot kept out of GitHub to avoid disclosure of internal identifiers. The G01 configuration discrepancy was subsequently resolved in G02.
+
+### G02 grounded backup restoration review and M2 gate (2026-12-04)
+- [Actual response and sanitized diagnostics](evals/actual/G02.md): PASS 7/7. Correctly classified missing restoration evidence, with no fabricated result. Two Dataverse searches (0.909 and 0.769 s); first missed backup log, second retrieved it; both final citations verified.
+- Snapshot confirms exactly five original TXT file components, V1 instruction wording, useModelKnowledge false, webBrowsing false and GenerativeActionsEnabled true. No attachments or external search observed. Earlier serialized configuration discrepancy resolved; cause unknown. Negative boundary testing still pending.
+- M2 complete. Ingestion incident recovered, root cause unconfirmed; no fallback required. Formal T01–T06 remain NOT RUN. Next M3 full package review with manual citation verification.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
