@@ -136,4 +136,14 @@ Functional PASS 8/8; four controls assessed, 4/4 correct classifications, all ma
 
 Technical review notes: add criterion line (CL-01/03/04) explicitly to corresponding table rows in future refinement for self-contained downstream records; currently checklist references are supplied globally. C-01 stale-account follow-up is mentioned but could be retained in next_action. Priority ordering is the agent's recommendation, not a checklist-defined severity rule; human reviewer should validate it. No schema validation or final approval implemented.
 
-Separate reviewer decision: AI-assisted technical assessment accepts the draft for further testing; human review decision pending user confirmation. No audit opinion issued. M3 technical gate passed; formal release gate remains open (T02–T06 and repeat T01/T05 pending).
+Separate technical reviewer decision: AI-assisted technical assessment accepts the draft for further testing.
+
+## Human reviewer disposition (2026-12-04)
+
+**Decision: Accept the draft findings for further review and testing.**
+
+Reviewer comments (as submitted):
+
+> I reviewed all four controls CL-01 to CL-04 present in control-checklist.txt and all the other files in the /knowledge folder and the findings of the agent presented during the T-01 test. I accept the findings for further review and testing.
+
+This decision was supplied by the human project reviewer after reviewing the original synthetic sources and T01 output. It is separate from the agent-generated assessment; no audit opinion or control approval is issued. M3 complete; formal release gate remains open (T02–T06 and repeat T01/T05 pending).
