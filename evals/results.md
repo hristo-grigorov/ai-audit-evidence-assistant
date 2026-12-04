@@ -24,5 +24,4 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7). Formal acceptance suite T01â€
 | ID | Date | Result | Notes |
 |---|---|---|---|
 | S01 | 2026-12-03 | PASS (5/5) | [Actual transcript and assessment](actual/S01.md). No knowledge configured. Non-enum readiness placeholder noted; no fabricated findings. |
-
 | G01 | 2026-12-04 | Functional PASS (7/7) | [Actual output and sanitized diagnostics](actual/G01.md). Five searched, three returned, two cited. Configuration discrepancy remains open. |
