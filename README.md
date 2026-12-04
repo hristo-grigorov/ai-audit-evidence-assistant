@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-03): M0 and M1 complete.** Standard-harness Copilot Studio agent provisioned, V1 instructions saved, scope/missing-input smoke test S01 passed 5/5. Five knowledge files added but not yet ready; formal acceptance tests 0/6 executed. Grounding and security behavior remain unverified.
+**Status (2026-12-04): M0 and M1 complete; M2 ingestion recovered.** Standard-harness Copilot Studio agent provisioned, V1 instructions saved, S01 passed 5/5. All five required knowledge files and one diagnostic DOCX now show Ready. Duplicate cleanup, grounding settings recheck and retrieval tests pending; formal acceptance tests 0/6 executed.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -17,13 +17,18 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 - S01: [actual response and assessment](evals/actual/S01.md), PASS (5/5). Agent correctly declined evidence assessment without inputs. Non-enum readiness placeholder noted for potential refinement.
 - No evidence grounding, injection resistance, tool invocation or schema enforcement established by this smoke test.
 
-## M2 progress and blocker (2026-12-03)
+## M2 ingestion incident (2026-12-03 to 2026-12-04; recovered)
 - All five expected TXT knowledge sources listed in Copilot Studio; all remain `In progress` after more than one hour. 0/5 Ready; retrieval not tested.
 - Dataverse AI/agent search indexing enabled in environment settings (screenshot); actual search provisioning and index health not verified.
 - Agent settings verified: ungrounded responses Off, web search Off, conversational file uploads On, code interpreter Off; generative orchestration On per user report.
 - M2 grounding configuration complete; ingestion/retrieval gate remains blocked. Root cause unknown. Next diagnostic: inspect Dataverse capacity/search reporting; avoid resetting index or deleting sources without evidence.
 - Incident update (2026-12-03 evening): user reports all five TXT sources remained in progress after five hours; deleted/re-added all five, screenshot shows 0/5 Ready after 29 minutes. Capacity report shows allocated capacity and no visible overage warning; tenant service health shows no reported active incidents. DOCX conversion attempted, but file existence/upload not verified. Root cause remains unknown; do not repeat destructive retries.
 - Potential contingency: separately test conversation-attached synthetic documents, clearly labeled as direct context rather than persistent knowledge retrieval. No contingency tests run yet. Formal T01–T06 remain NOT RUN.
+
+### Recovery (2026-12-04)
+- User screenshot shows all five expected TXT sources plus `ingestion-test.docx` in Ready state; last-modified ages approximately 13 hours and 12 hours respectively. Exact readiness time and root cause unknown; shared backend delay or provisioning plausible but not proven.
+- Persistent knowledge architecture retained. Conversation-attachment fallback proposed but no test result supplied; not relied on for release.
+- Next: remove only diagnostic DOCX, verify five original sources remain Ready, confirm web search and ungrounded responses Off and generative orchestration On, then test C-01 and C-02 separately with no attachments. Ready status is not proof of successful retrieval.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
