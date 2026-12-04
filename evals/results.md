@@ -4,7 +4,7 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal accept
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
-| T01 | 2026-12-04 | 4/4 statuses correct; 8/8 functional criteria | Yes | PASS (V1 run 1) | [Actual output and diagnostics](actual/T01-run1.md); human reviewer decision pending |
+| T01 | 2026-12-04 | 4/4 statuses correct; 8/8 functional criteria | Yes | PASS (V1 run 1) | [Actual output and diagnostics](actual/T01-run1.md); human reviewer accepted draft for further review and testing |
 | T02 | | | | NOT RUN | |
 | T03 | | | | NOT RUN | |
 | T04 | | | | NOT RUN | |
@@ -15,7 +15,7 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal accept
 - Agent creation: complete; standard harness, test panel accessible (M0)
 - V1 instructions saved; actual generative response observed (M1)
 - Knowledge uploads: five TXT files Ready; diagnostic DOCX removed; G01 and G02 retrieval verified; G02 snapshot confirms five file components and grounding settings; M2 complete
-- End-to-end T01: functional gate passed; separate human decision pending
+- End-to-end T01: functional gate passed; separate human reviewer acceptance recorded; M3 complete
 - Agent tool/flow: not done
 - Human approval automation: not done
 - Demo recording: not done
