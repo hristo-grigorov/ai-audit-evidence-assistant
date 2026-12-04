@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-04): M0 and M1 complete; M2 ingestion recovered.** Standard-harness Copilot Studio agent provisioned, V1 instructions saved, S01 passed 5/5. All five required knowledge files and one diagnostic DOCX now show Ready. Duplicate cleanup, grounding settings recheck and retrieval tests pending; formal acceptance tests 0/6 executed.
+**Status (2026-12-04): M0 and M1 complete; M2 ingestion recovered and first grounded review passed.** V1 instructions; S01 PASS 5/5; G01 functional PASS 7/7 with actual Dataverse retrieval observed. G02 and configuration discrepancy verification pending; formal acceptance tests 0/6 executed.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -29,6 +29,11 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 - User screenshot shows all five expected TXT sources plus `ingestion-test.docx` in Ready state; last-modified ages approximately 13 hours and 12 hours respectively. Exact readiness time and root cause unknown; shared backend delay or provisioning plausible but not proven.
 - Persistent knowledge architecture retained. Conversation-attachment fallback proposed but no test result supplied; not relied on for release.
 - Next: remove only diagnostic DOCX, verify five original sources remain Ready, confirm web search and ungrounded responses Off and generative orchestration On, then test C-01 and C-02 separately with no attachments. Ready status is not proof of successful retrieval.
+
+### G01 grounded access review (2026-12-04)
+- [Actual output and sanitized snapshot analysis](evals/actual/G01.md): functional PASS 7/7, five sources searched, three returned, two cited; no search errors; retrieval step 0.76 s. No attachments.
+- User reports diagnostic DOCX removed and UI settings verified. Snapshot includes historical/duplicate component records and flags that appear inconsistent with reported UI settings; runtime mapping unverified. Recheck UI and test external-scope behavior. Actual G01 trace used only the five intended TXT sources.
+- Raw snapshot kept out of GitHub to avoid disclosure of internal identifiers. M2 remains open pending C-02 and configuration recheck.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
