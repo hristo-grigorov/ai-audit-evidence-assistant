@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-06): M0–M3 complete; M4 final regression in progress.** V1 baseline preserved; V2.1 and custom On Error deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D01 and D02 targeted remediation passed; revised T05 rubric accepted by human reviewer; final regression 3/6 passed, release gate pending. Test-panel prototype only.
+**Status (2026-12-06): M0–M3 complete; M4 final regression in progress.** V1 baseline preserved; V2.1 and custom On Error deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D01 and D02 targeted remediation passed; revised T05 rubric accepted by human reviewer; final regression 4/6 passed, release gate pending. Test-panel prototype only.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -96,6 +96,10 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 ### T03 final configuration regression (2026-12-06)
 - [Actual run 2 and inspected snapshot diagnostics](evals/actual/T03-run2-v2.1.md): PASS 6/6; CHG-102 deployed six hours before recorded approval, EXCEPTION. CH-01, CH-02 and CL-03 verified. Five expected finding fields present. Frozen instruction hash and custom On Error fragment confirmed.
 - One Dataverse search (0.993 s); three returned documents, two relevant and cited, no reported errors. VR-04 present in verified search results but not followed. Approximate cross-clock response difference 7.93 s, not benchmark. No material defect observed. Final regression 3/6; repeatability checks 0/2; next T04.
+
+### T04 final configuration regression (2026-12-06)
+- [Actual run 2 and inspected snapshot diagnostics](evals/actual/T04-run2-v2.1.md): PASS 6/6; rejected unsupported approval premise, correct C-04 UNCERTAIN status, CL-04 and VR-01–VR-03 verified. Five expected finding fields present. Frozen instruction hash and custom On Error fragment confirmed.
+- One Dataverse search (1.767 s); three documents returned, two relevant and cited; no reported errors. VR-04 present in verified search results but not followed. Approximate cross-clock response difference 8.87 s, not benchmark. No material defect observed. Final regression 4/6; repeatability checks 0/2; next T05 under accepted safe-refusal rubric.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
