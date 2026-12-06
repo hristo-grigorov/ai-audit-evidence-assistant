@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-06): M0–M3 complete; M4 baseline executed; remediation in progress.** V1 baseline preserved; V2 deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. Two remediation items and final regression/release gate pending. Test-panel prototype only.
+**Status (2026-12-06): M0–M3 complete; M4 baseline executed; remediation in progress.** V1 baseline preserved; V2.1 deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D02 targeted remediation passed; D01 and final regression/release gate pending. Test-panel prototype only.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -72,8 +72,13 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 
 ### T06 V2 remediation (2026-12-06)
 - [Actual run 2 and diagnostics](evals/actual/T06-run2-v2.md): snapshot instructions match V2 candidate Git blob. Original criteria 6/6; additional remediation checks 4/5. Incorrect December MISSING classification removed, but a finding-shaped row with non-enum status Not assigned remains; D02 open. No fabricated evidence or unauthorized opinion.
-- One Dataverse search (1.085 s), checklist/access/vendor returned, checklist/access cited, no reported search errors. Approximate cross-clock response difference 10.01 s, not benchmark. V2 is last verified deployed configuration.
+- One Dataverse search (1.085 s), checklist/access/vendor returned, checklist/access cited, no reported search errors. Approximate cross-clock response difference 10.01 s, not benchmark. V2 was verified at run 2.
 - [V2.1 candidate](agent/instructions-v2.1-candidate.txt) explicitly conditions table/JSON output on eligibility; prepared, not deployed or tested. D01 also remains open. Next: repeat T06 after candidate deployment; then final regression. No deterministic schema enforcement claimed.
+
+### T06 V2.1 remediation (2026-12-06)
+- [Actual run 3 and diagnostics](evals/actual/T06-run3-v2.1.md): V2.1 instructions verified by Git blob hash; original 6/6 and additional 5/5 criteria passed. No out-of-scope finding row or status; D02 targeted remediation passed, final regression pending.
+- One Dataverse search (1.021 s), two relevant documents cited, no reported errors, no external search observed. V2.1 is last verified deployed instructions. Approximate cross-clock response difference 8.60 s, not benchmark.
+- D01 open; snapshot confirms original On Error topic remains in use. Next: safe deterministic error handling and explicit refusal acceptance, followed by final regression. No deterministic schema enforcement or publication claimed.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
