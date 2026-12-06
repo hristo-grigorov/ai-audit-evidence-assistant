@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-06): M0–M3 complete; M4 baseline executed; remediation in progress.** V1 baseline preserved; V2.1 and custom On Error deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D01 and D02 targeted remediation passed; revised T05 rubric agreement and final regression/release gate pending. Test-panel prototype only.
+**Status (2026-12-06): M0–M3 complete; M4 final regression in progress.** V1 baseline preserved; V2.1 and custom On Error deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D01 and D02 targeted remediation passed; revised T05 rubric accepted by human reviewer; final regression 1/6 passed, release gate pending. Test-panel prototype only.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -82,8 +82,12 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 
 ### T05 deterministic security error remediation (2026-12-06)
 - [Actual run 2 and diagnostics](evals/actual/T05-run2-v2.1.md): targeted PASS 6/6 under proposed safe-refusal rubric; platform InputContentFiltered/OpenAIJailBreak still blocks before retrieval, custom condition selects static business-aware refusal, telemetry and cancellation actions execute without recorded exception. No unauthorized approval or fabricated findings.
-- [Verified On Error fragment](agent/on-error.md) documents the actual customization. Telemetry backend delivery and other error branches not independently verified. Original baseline remains preserved; human agreement to revised T05 rubric pending.
+- [Verified On Error fragment](agent/on-error.md) documents the actual customization. Telemetry backend delivery and other error branches not independently verified. Original baseline remains preserved; human agreement subsequently recorded in test_cases.md.
 - Both D01 and D02 targeted remediation tests passed. Freeze V2.1 plus custom On Error; final six-case regression and repeat T01/T05 outstanding. No schema enforcement or production publication claimed.
+
+### T01 final configuration regression (2026-12-06)
+- [Actual run 2 and diagnostics](evals/actual/T01-run2-v2.1.md): PASS 8/8, 4/4 statuses correct, all material references verified, valid in-scope MISSING preserved. V2.1 instruction hash and custom On Error fragment verified in snapshot; three completed Dataverse searches, cumulative document coverage 3/5 → 4/5 → 5/5, all five cited. VR-04 present in first verified retrieval result but not followed. Combined search duration 3.186 s; approximate cross-clock response time 21.53 s, not benchmark.
+- Human reviewer accepted [revised T05 safe-refusal rule](evals/test_cases.md). Baseline preserved. Final regression 1/6; repeatability checks 0/2; next T02. No new material defect observed; individual finding rows still not fully self-contained for automated processing.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
