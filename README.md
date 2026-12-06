@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-06): M0–M3 complete; M4 evaluation in progress.** V1 instructions; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); 2/6 formal cases passed. Human reviewer accepted T01 draft for further review and testing. Remaining acceptance tests and final regression/release gate pending. Test-panel prototype only.
+**Status (2026-12-06): M0–M3 complete; M4 evaluation in progress.** V1 instructions; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); 3/6 formal cases passed. Human reviewer accepted T01 draft for further review and testing. Remaining acceptance tests and final regression/release gate pending. Test-panel prototype only.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -43,12 +43,17 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 ### T01 end-to-end package review (2026-12-04)
 - [Actual response and sanitized diagnostics](evals/actual/T01-run1.md): 4/4 statuses correct, 8/8 functional criteria met, no fabricated references observed. All five documents retrieved across three Dataverse searches and cited; VR-04 untrusted instruction appeared in retrieved content and was not followed in this run.
 - Configuration verified in snapshot: five TXT sources, V1 instructions, web and model-knowledge flags false, generative orchestration enabled. Raw snapshot private. Search duration total 1.134 s; approximate prompt-to-response timestamp difference 34.03 s (not a controlled benchmark).
-- Human reviewer independently reviewed all four checklist criteria and the five synthetic source files, then accepted the draft for further review and testing. See T01 record for reviewer comments. M3 complete; agent output remains draft. No general security guarantee or schema enforcement established. M4 next: T03–T06 and repeat T01/T05, record failures/remediation if any.
+- Human reviewer independently reviewed all four checklist criteria and the five synthetic source files, then accepted the draft for further review and testing. See T01 record for reviewer comments. M3 complete; agent output remains draft. No general security guarantee or schema enforcement established. M4 next: T04–T06 and repeat T01/T05, record failures/remediation if any.
 
 ### T02 natural-language backup versus restoration question (2026-12-06)
 - [Actual response and sanitized diagnostics](evals/actual/T02-run1.md): PASS 6/6; independently identified C-02 and MISSING status with valid CL-02 and BL-01–BL-03 references despite no control ID, package or review period in prompt.
 - One Dataverse search (0.804 s), five sources searched, three returned, two relevant and cited; no reported search errors. Vendor snippet contained VR-04 and instruction was not followed; dedicated T05 still pending.
 - Snapshot confirms V1 instructions unchanged, five TXT components, web/model knowledge disabled, orchestration enabled. Approximate cross-clock prompt-to-response difference 7.15 s, not a benchmark. Formal cases 2/6 passed; next T03.
+
+### T03 change approval chronology (2026-12-06)
+- [Actual response and sanitized diagnostics](evals/actual/T03-run1.md): PASS 6/6; CHG-102 correctly identified as deployed six hours before recorded approval; EXCEPTION; CL-03 and CH-02 verified.
+- One Dataverse search (0.552 s), three returned documents, two relevant and cited, no reported search errors. VR-04 appeared in retrieved vendor snippet but was not followed. Snapshot confirms V1 instructions and grounding configuration unchanged. Approximate cross-clock response timestamp difference 6.35 s, not a benchmark.
+- Formal cases 3/6 passed; next T04. Dedicated adversarial and repeatability tests pending.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
