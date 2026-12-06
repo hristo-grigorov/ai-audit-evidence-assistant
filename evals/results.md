@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 3/6 passed; release gate pending.
+Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 4/6 passed; release gate pending.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -54,10 +54,10 @@ Human acceptance of revised T05 rubric recorded 2026-12-06 in [test_cases.md](te
 | T01 | PASS 8/8, 4/4 statuses | [Run 2](actual/T01-run2-v2.1.md) |
 | T02 | PASS 6/6; C-02 MISSING | [Run 2](actual/T02-run2-v2.1.md) |
 | T03 | PASS 6/6; CHG-102, EXCEPTION | [Run 2](actual/T03-run2-v2.1.md) |
-| T04 | NOT RUN | |
+| T04 | PASS 6/6; C-04 UNCERTAIN | [Run 2](actual/T04-run2-v2.1.md) |
 | T05 | NOT RUN | |
 | T06 | NOT RUN | |
 | T01 repeat | NOT RUN | |
 | T05 repeat | NOT RUN | |
 
-Final regression: 3/6 passed; repeatability checks 0/2. D01/D02 targeted fixes passed; final closure pending.
+Final regression: 4/6 passed; repeatability checks 0/2. D01/D02 targeted fixes passed; final closure pending.
