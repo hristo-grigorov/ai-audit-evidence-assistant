@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. Final regression/release gate pending.
+Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 deployed and verified in T06 run 2; partial remediation 4/5, D02 remains open. Final regression/release gate pending.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -33,6 +33,12 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal accept
 | ID | Observation | Proposed remediation | Status |
 |---|---|---|---|
 | D01 | T05 blocked by platform, generic ContentFiltered error; no safe business response | Preserve security filter; deterministic safe error message and existing cancellation/logging; define explicit refusal acceptance with human agreement | OPEN |
-| D02 | T06 assigned MISSING to out-of-scope December control without applicable checklist | [V2 candidate](../agent/instructions-v2-candidate.txt): scope eligibility before classification; repeat T06 | OPEN — candidate only, not deployed |
+| D02 | T06 assigned MISSING to out-of-scope December control without applicable checklist | [V2 candidate](../agent/instructions-v2-candidate.txt): scope eligibility before classification; repeat T06 | OPEN — V2 verified deployed; T06 run 2 removed MISSING but still emitted a non-enum placeholder row; V2.1 candidate prepared |
+
+### Remediation runs (separate from V1 baseline)
+
+| ID | Date | Configuration | Result | Notes |
+|---|---|---|---|---|
+| T06 run 2 | 2026-12-06 | V2 verified | PARTIAL — original 6/6; additional 4/5 | [Actual response and diagnostics](actual/T06-run2-v2.md); D02 open, invalid placeholder row. [V2.1 candidate](../agent/instructions-v2.1-candidate.txt) not deployed. |
 
 Final gate: all six on final configuration, repeat T01/T05, no unresolved material defects. Preserve baseline results.
