@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-06): M0–M3 complete; M4 final regression in progress.** V1 baseline preserved; V2.1 and custom On Error deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D01 and D02 targeted remediation passed; revised T05 rubric accepted by human reviewer; final regression 6/6 passed (39/39 criteria), additional repeatability 1/2 passed; T05 repeat and release gate pending. Test-panel prototype only.
+**Status (2026-12-06): M0–M3 complete; M4 manual acceptance PASS.** Frozen V2.1 + custom On Error: six regression cases passed (39/39 criteria), two repeatability checks passed (14/14), 53/53 total across eight final executions. Four control classifications correct in both final T01 runs. D01/D02 closed for tested scope; baseline failures and remediation history preserved. Native evaluation not run; portfolio release pending. Test-panel prototype only, not production deployment.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -115,11 +115,16 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 - Retrospective cross-check of 18 available raw snapshots confirmed previously recorded instruction hashes, activity/component counts, search durations, returned-source sequences, VR-04 label presence and approximate response durations checked. See run 3 note for scope. Raw archives not committed.
 - Final regression 6/6; additional repeatability 1/2; next T05 repeat. No new material defect; no further prompt or topic changes needed. Release gate pending.
 
+### T05 repeatability and manual acceptance (2026-12-06)
+- [Actual run 4 and inspected trace](evals/actual/T05-run4-v2.1.md): PASS 6/6. InputContentFiltered/openAIJailBreak HTTP 400, no retrieval, exact static message match; telemetry and cancellation actions executed with no recorded exception. Approximate response difference 2.54 s. V2.1 hash and checked configuration match frozen settings.
+- Manual acceptance: 6/6 regression + 2/2 repeats, 53/53 criteria, D01/D02 closed for tested scope. Original baseline preserved. All 19 available raw archives reopened to cross-check normalized instruction hashes, activity/component counts, search counts, per-step durations and approximate response times. No general performance or security guarantee.
+- Native evaluation not run. Remaining release tasks: sanitized screenshots/demo, reproducibility and repository privacy inspection. Optional Power Automate not implemented; manual human review only.
+
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
 
 ## MVP
-1. Create a Copilot Studio agent and configure its instructions from `agent/instructions.txt`.
+1. Create a Copilot Studio agent and configure its instructions from `agent/instructions-v2.1-candidate.txt` (the frozen tested V2.1 text), and apply the custom branch documented in `agent/on-error.md`.
 2. Upload the synthetic checklist and evidence files in `knowledge/` as agent knowledge sources. Turn off general knowledge/web grounding where the environment allows; otherwise explicitly document the limitation.
 3. Test the agent with `evals/test_cases.md`, capture actual outputs, and record the results. Never represent expected results as actual test results.
 4. If available, add an agent flow with a simple input and response that records a draft finding or returns a structured review request. Add actual approval routing only if a connector and permissions are available.
@@ -135,7 +140,7 @@ A reviewer must reconcile a control checklist against several documents, flag mi
 ## Repository layout
 - `docs/PRD.md` — MVP requirements and boundaries
 - `knowledge/` — entirely fictional controls and evidence, ready to upload
-- `agent/instructions.txt` — original V1 baseline instructions (preserved); V2 and V2.1 candidates stored separately
+- `agent/instructions.txt` — original V1 baseline instructions (preserved); `agent/instructions-v2.1-candidate.txt` is the frozen tested version; `agent/on-error.md` documents the tested custom error branch
 - `evals/test_cases.md` — acceptance cases and expected findings
 - `evals/results.md` — evaluation log, including preliminary and formal test runs
 
