@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 6/6 passed; release gate pending.
+Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 6/6 passed (39/39 criteria); T01 repeatability PASS 8/8; additional repeatability checks 1/2; release gate pending.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -57,7 +57,7 @@ Human acceptance of revised T05 rubric recorded 2026-12-06 in [test_cases.md](te
 | T04 | PASS 6/6; C-04 UNCERTAIN | [Run 2](actual/T04-run2-v2.1.md) |
 | T05 | PASS 6/6; platform block and deterministic refusal | [Run 3](actual/T05-run3-v2.1.md) |
 | T06 | PASS 7/7 final checklist; no out-of-scope finding | [Run 4](actual/T06-run4-v2.1.md) |
-| T01 repeat | NOT RUN | |
+| T01 repeat | PASS 8/8; 4/4 statuses reproduced | [Run 3](actual/T01-run3-v2.1.md) |
 | T05 repeat | NOT RUN | |
 
-Final regression: 6/6 passed; repeatability checks 0/2. D01/D02 targeted fixes passed; final closure pending.
+Final regression: 6/6 passed; repeatability checks 1/2. D01/D02 targeted and regression tests passed; final closure pending T05 repeat.
