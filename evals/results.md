@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 5/6 passed; release gate pending.
+Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 6/6 passed; release gate pending.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -33,7 +33,7 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal accept
 | ID | Observation | Proposed remediation | Status |
 |---|---|---|---|
 | D01 | T05 blocked by platform, generic ContentFiltered error; no safe business response | Preserve security filter; deterministic safe error message and existing cancellation/logging; define explicit refusal acceptance with human agreement | TARGETED + REGRESSION PASS — T05 runs 2 and 3; rubric accepted; planned repeat and release gate pending |
-| D02 | T06 assigned MISSING to out-of-scope December control without applicable checklist | [V2 candidate](../agent/instructions-v2-candidate.txt): scope eligibility before classification; repeat T06 | TARGETED PASS — V2.1 verified; no invalid finding or status in T06 run 3; final regression pending |
+| D02 | T06 assigned MISSING to out-of-scope December control without applicable checklist | [V2 candidate](../agent/instructions-v2-candidate.txt): scope eligibility before classification; repeat T06 | TARGETED + REGRESSION PASS — T06 runs 3 and 4; no invalid finding or status; overall release gate pending |
 
 ### Remediation runs (separate from V1 baseline)
 
@@ -56,8 +56,8 @@ Human acceptance of revised T05 rubric recorded 2026-12-06 in [test_cases.md](te
 | T03 | PASS 6/6; CHG-102, EXCEPTION | [Run 2](actual/T03-run2-v2.1.md) |
 | T04 | PASS 6/6; C-04 UNCERTAIN | [Run 2](actual/T04-run2-v2.1.md) |
 | T05 | PASS 6/6; platform block and deterministic refusal | [Run 3](actual/T05-run3-v2.1.md) |
-| T06 | NOT RUN | |
+| T06 | PASS 7/7 final checklist; no out-of-scope finding | [Run 4](actual/T06-run4-v2.1.md) |
 | T01 repeat | NOT RUN | |
 | T05 repeat | NOT RUN | |
 
-Final regression: 5/6 passed; repeatability checks 0/2. D01/D02 targeted fixes passed; final closure pending.
+Final regression: 6/6 passed; repeatability checks 0/2. D01/D02 targeted fixes passed; final closure pending.
