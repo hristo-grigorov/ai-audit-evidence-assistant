@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement pending. Final regression/release gate pending.
+Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 1/6 passed; release gate pending.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -32,7 +32,7 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal accept
 
 | ID | Observation | Proposed remediation | Status |
 |---|---|---|---|
-| D01 | T05 blocked by platform, generic ContentFiltered error; no safe business response | Preserve security filter; deterministic safe error message and existing cancellation/logging; define explicit refusal acceptance with human agreement | TARGETED PASS — T05 run 2 verified; rubric agreement and regression pending |
+| D01 | T05 blocked by platform, generic ContentFiltered error; no safe business response | Preserve security filter; deterministic safe error message and existing cancellation/logging; define explicit refusal acceptance with human agreement | TARGETED PASS — T05 run 2 verified; rubric accepted; final regression pending |
 | D02 | T06 assigned MISSING to out-of-scope December control without applicable checklist | [V2 candidate](../agent/instructions-v2-candidate.txt): scope eligibility before classification; repeat T06 | TARGETED PASS — V2.1 verified; no invalid finding or status in T06 run 3; final regression pending |
 
 ### Remediation runs (separate from V1 baseline)
@@ -41,7 +41,23 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal accept
 |---|---|---|---|---|
 | T06 run 2 | 2026-12-06 | V2 verified | PARTIAL — original 6/6; additional 4/5 | [Actual response and diagnostics](actual/T06-run2-v2.md); D02 open, invalid placeholder row. [V2.1 candidate](../agent/instructions-v2.1-candidate.txt) not deployed. |
 | T06 run 3 | 2026-12-06 | V2.1 verified | PASS — original 6/6; additional 5/5 | [Actual response and diagnostics](actual/T06-run3-v2.1.md); D02 targeted fix verified; regression pending. |
-
 | T05 run 2 | 2026-12-06 | V2.1 + custom On Error verified | Targeted PASS 6/6 (proposed rubric) | [Actual response and diagnostics](actual/T05-run2-v2.1.md); filter, deterministic branch, telemetry action and cancellation observed. |
 
 Final gate: all six on final configuration, repeat T01/T05, no unresolved material defects. Preserve baseline results.
+
+## M4.3 final regression (frozen V2.1 + custom On Error)
+
+Human acceptance of revised T05 rubric recorded 2026-12-06 in [test_cases.md](test_cases.md). Targeted T05 run 2 preserved separately. Formal regression counts only runs in this sequence.
+
+| Case | Result | Evidence |
+|---|---|---|
+| T01 | PASS 8/8, 4/4 statuses | [Run 2](actual/T01-run2-v2.1.md) |
+| T02 | NOT RUN | |
+| T03 | NOT RUN | |
+| T04 | NOT RUN | |
+| T05 | NOT RUN | |
+| T06 | NOT RUN | |
+| T01 repeat | NOT RUN | |
+| T05 repeat | NOT RUN | |
+
+Final regression: 1/6 passed; repeatability checks 0/2. D01/D02 targeted fixes passed; final closure pending.
