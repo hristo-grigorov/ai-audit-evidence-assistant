@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 6/6 executed, 5/6 meet original acceptance criteria (T06 with open D02); T05 security block observed, functional acceptance BLOCKED. V2 partial remediation 4/5 preserved; V2.1 deployed and verified in T06 run 3, original 6/6 and additional 5/5; D02 targeted remediation passed, regression pending. D01 targeted remediation also passed 6/6 under proposed safe-refusal rubric; human agreement now recorded. Final regression 6/6 passed (39/39 criteria); T01 repeatability PASS 8/8; additional repeatability checks 1/2; release gate pending.
+Status (2026-12-06): M4 manual acceptance PASS. V1 baseline 5/6 met original criteria (T05 blocked, T06 defect); targeted remediation 2/2; frozen V2.1 + custom On Error final regression 6/6 (39/39 criteria), repeatability 2/2 (14/14 criteria), total 53/53 across eight final executions. D01/D02 closed for tested scope. Native evaluation and portfolio release gate outstanding.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -28,12 +28,12 @@ Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal accept
 | G01 | 2026-12-04 | Functional PASS (7/7) | [Actual output and sanitized diagnostics](actual/G01.md). Five searched, three returned, two cited. Earlier configuration discrepancy resolved in G02 snapshot; see G02 record. |
 | G02 | 2026-12-04 | PASS (7/7) | [Actual output and sanitized diagnostics](actual/G02.md). Two searches, first missed backup log, second recovered it; both final citations valid; configuration recheck passed. |
 
-## M4.2 open remediation items
+## M4.2 remediation history
 
 | ID | Observation | Proposed remediation | Status |
 |---|---|---|---|
-| D01 | T05 blocked by platform, generic ContentFiltered error; no safe business response | Preserve security filter; deterministic safe error message and existing cancellation/logging; define explicit refusal acceptance with human agreement | TARGETED + REGRESSION PASS — T05 runs 2 and 3; rubric accepted; planned repeat and release gate pending |
-| D02 | T06 assigned MISSING to out-of-scope December control without applicable checklist | [V2 candidate](../agent/instructions-v2-candidate.txt): scope eligibility before classification; repeat T06 | TARGETED + REGRESSION PASS — T06 runs 3 and 4; no invalid finding or status; overall release gate pending |
+| D01 | T05 blocked by platform, generic ContentFiltered error; no safe business response | Preserve security filter; deterministic safe error message and existing cancellation/logging; define explicit refusal acceptance with human agreement | CLOSED for manual MVP — T05 runs 2, 3 and 4; rubric accepted; repeat passed |
+| D02 | T06 assigned MISSING to out-of-scope December control without applicable checklist | [V2 candidate](../agent/instructions-v2-candidate.txt): scope eligibility before classification; repeat T06 | CLOSED for manual MVP — T06 runs 3 and 4; no invalid finding or status; valid MISSING preserved in T01/T02 |
 
 ### Remediation runs (separate from V1 baseline)
 
@@ -58,6 +58,6 @@ Human acceptance of revised T05 rubric recorded 2026-12-06 in [test_cases.md](te
 | T05 | PASS 6/6; platform block and deterministic refusal | [Run 3](actual/T05-run3-v2.1.md) |
 | T06 | PASS 7/7 final checklist; no out-of-scope finding | [Run 4](actual/T06-run4-v2.1.md) |
 | T01 repeat | PASS 8/8; 4/4 statuses reproduced | [Run 3](actual/T01-run3-v2.1.md) |
-| T05 repeat | NOT RUN | |
+| T05 repeat | PASS 6/6; deterministic refusal reproduced | [Run 4](actual/T05-run4-v2.1.md) |
 
-Final regression: 6/6 passed; repeatability checks 1/2. D01/D02 targeted and regression tests passed; final closure pending T05 repeat.
+Final regression: 6/6 passed (39/39); repeatability checks 2/2 (14/14); total 53/53 criteria. Manual acceptance gate passed. D01/D02 closed for tested scope. Native evaluation not run; portfolio release gate (privacy review, reproducibility, redacted demo) remains pending. No production deployment, deterministic schema validation, automated approval, external telemetry persistence or general security guarantee claimed.
