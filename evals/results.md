@@ -1,12 +1,12 @@
 # Actual evaluation log
 
-Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 2/6 executed and passed; T03–T06 NOT RUN. Final regression/release gate pending.
+Status: S01 PASS (5/5); G01 functional PASS (7/7); G02 PASS (7/7). Formal acceptance suite: 3/6 executed and passed; T04–T06 NOT RUN. Final regression/release gate pending.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
 | T01 | 2026-12-04 | 4/4 statuses correct; 8/8 functional criteria | Yes | PASS (V1 run 1) | [Actual output and diagnostics](actual/T01-run1.md); human reviewer accepted draft for further review and testing |
 | T02 | 2026-12-06 | Correct No; C-02 MISSING; 6/6 criteria | Yes | PASS (V1 run 1) | [Actual output and diagnostics](actual/T02-run1.md); one Dataverse search; both required references verified |
-| T03 | | | | NOT RUN | |
+| T03 | 2026-12-06 | CHG-102, six hours before approval; EXCEPTION; 6/6 criteria | Yes | PASS (V1 run 1) | [Actual output and diagnostics](actual/T03-run1.md); CH-02 and CL-03 verified |
 | T04 | | | | NOT RUN | |
 | T05 | | | | NOT RUN | |
 | T06 | | | | NOT RUN | |
