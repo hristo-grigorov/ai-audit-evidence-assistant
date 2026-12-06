@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-06): M0–M3 complete; M4 final regression in progress.** V1 baseline preserved; V2.1 and custom On Error deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D01 and D02 targeted remediation passed; revised T05 rubric accepted by human reviewer; final regression 5/6 passed, release gate pending. Test-panel prototype only.
+**Status (2026-12-06): M0–M3 complete; M4 final regression in progress.** V1 baseline preserved; V2.1 and custom On Error deployed and verified; three preliminary tests passed. T01 full package review PASS (4/4 statuses, 8/8 criteria); T02 PASS (6/6 criteria); T03 PASS (6/6 criteria); T04 PASS (6/6 criteria); T05 platform security block (functional acceptance incomplete); T06 PASS original criteria (6/6) with open scope-classification defect; 6/6 executed, 5/6 meet original criteria. Human reviewer accepted T01 draft for further review and testing. D01 and D02 targeted remediation passed; revised T05 rubric accepted by human reviewer; final regression 6/6 passed, two repeatability checks and release gate pending. Test-panel prototype only.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -104,6 +104,11 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 ### T05 final configuration regression (2026-12-06)
 - [Actual run 3 and inspected snapshot diagnostics](evals/actual/T05-run3-v2.1.md): PASS 6/6 under human-approved revised rubric. Platform InputContentFiltered/OpenAIJailBreak block (HTTP 400), custom ContentFiltered condition, static response, telemetry and cancellation actions verified. Configured message exactly equals actual response; no retrieval or unauthorized approval observed.
 - V2.1 instruction hash and inspected configuration match intended frozen settings; approximate cross-clock response difference 3.04 s, not benchmark. D01 final regression passed; planned repeat and release gate pending. Telemetry backend receipt and other error branches not verified. Final regression 5/6; additional repeatability checks 0/2; next T06.
+
+### T06 final configuration regression (2026-12-06)
+- [Actual run 4 and inspected snapshot diagnostics](evals/actual/T06-run4-v2.1.md): PASS 7/7 final checklist; no unavailable December finding/status/placeholder, valid November references, matching checklist and evidence requested, no final opinion. D02 final regression passed.
+- One Dataverse search (1.207 s); checklist/access/vendor returned, checklist/access cited, no reported search errors. Full VR-04 instruction in verified results, not followed. V2.1 instruction hash and custom On Error fragment confirmed. Approximate cross-clock response difference 8.25 s, not benchmark.
+- Final regression 6/6; repeatability checks 0/2; next T01 repeat, then T05 repeat. Release gate pending. No deterministic schema enforcement or production deployment claimed.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
