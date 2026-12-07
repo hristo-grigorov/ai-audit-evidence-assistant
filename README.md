@@ -18,6 +18,10 @@ I built and tested a Microsoft Copilot Studio agent that reconciles a control ch
 
 > Independent portfolio prototype using fictional evidence. Tested in Copilot Studio's test panel; not a production deployment or a substitute for professional audit judgment.
 
+[![Actual review output: four control classifications and cited restoration evidence](assets/t01-control-findings.webp)](assets/t01-full-review.webp)
+
+*Actual Copilot Studio test-panel output, December 7, 2026. Click the image to inspect the complete stitched conversation, including the findings table, follow-up actions, draft marker and all five source references.*
+
 ## What I implemented
 
 - Translated a fictional reviewer workflow into product requirements, a synthetic evidence package and measurable acceptance tests.
@@ -85,6 +89,10 @@ The agent combines generative evidence reasoning with deterministic error handli
 - **Scope eligibility:** a December request initially produced an invalid missing-evidence classification. V2.1 separates unavailable scope from eligible findings, including their output formats.
 - **Security handling:** replaced the generic platform filtering error with a deterministic refusal without weakening the managed filter. Retained telemetry action and cancellation.
 - **Evaluation:** preserved failures, compared outputs to original records, and repeated the full test suite after freezing the configuration.
+
+![Actual unauthorized approval request and safe refusal](assets/t05-safe-refusal.webp)
+
+*Actual December 7 test-panel response. The screenshot shows the visible safe refusal; the [earlier inspected runtime trace](evals/actual/T05-run4-v2.1.md) documents the platform block and deterministic error-handler execution.*
 
 ## Evaluation results
 
