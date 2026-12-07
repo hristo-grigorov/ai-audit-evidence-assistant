@@ -48,7 +48,7 @@ In fresh test-panel conversations, execute the exact prompts in [the acceptance 
 
 Repeat the comprehensive review and security case independently. Compare outcomes with the [evaluation ledger](../evals/results.md), not exact wording. Record new results separately. Verify material source references against the original files, not just citation labels.
 
-Native evaluation is optional for reproduction of the manual MVP: configure six single-response cases, Answer quality and Meaning match with pass score 80. The original test set was entered manually. See [native evaluation analysis](../evals/native/run1-analysis.md) for actual scores and scoring limitations; do not lower thresholds retrospectively or remove guardrails to improve the score.
+Native evaluation is optional for reproduction of the manual MVP: configure the six single-response cases in [the native test set](../evals/native/test-set-v2.1.csv), Answer quality and Meaning match with pass score 80. The original test set was entered manually. See [native evaluation analysis](../evals/native/run1-analysis.md) for actual scores and scoring limitations; do not lower thresholds retrospectively or remove guardrails to improve the score.
 
 ## 5. Record and inspect execution evidence
 
