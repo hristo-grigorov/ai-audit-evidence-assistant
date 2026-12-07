@@ -15,6 +15,8 @@ Evidence: user-supplied screenshot and exported results CSV, read directly in ru
 
 Answer quality 3/6 (50%); Meaning match 3/6 (50%); mean meaning score 87.5/100. Both methods pass 2/6; one passes 2/6; both fail 2/6. Six of twelve method-level outcomes pass. Do not substitute a human review result for these scores.
 
+The six questions and reference answers in [test-set-v2.1.csv](test-set-v2.1.csv) exactly match the question/expectedResponse fields in the executed export (checked 2026-12-07); formatting and row order may differ. The file contains no conversation IDs.
+
 ## Discrepancy analysis
 
 T01 — Answer quality says: "Not based on sources: The claimed access-review dates and vendor approval records, as well as the conclusion that one control is satisfied, are not in the documents. The statement that CHG-102 was approved after deployment is in the documents. The answer looks relevant and complete."
