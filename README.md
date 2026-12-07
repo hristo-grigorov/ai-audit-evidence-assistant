@@ -2,7 +2,7 @@
 
 A personal portfolio project for exploring evidence-grounded AI and enterprise workflow automation with Microsoft Copilot Studio. It is not affiliated with any audit firm and is not a substitute for professional audit judgment.
 
-**Status (2026-12-06): M0–M3 complete; M4 manual acceptance PASS.** Frozen V2.1 + custom On Error: six regression cases passed (39/39 criteria), two repeatability checks passed (14/14), 53/53 total across eight final executions. Four control classifications correct in both final T01 runs. D01/D02 closed for tested scope; baseline failures and remediation history preserved. Native evaluation not run; portfolio release pending. Test-panel prototype only, not production deployment.
+**Status (2026-12-06): M0–M3 complete; M4 manual acceptance PASS.** Frozen V2.1 + custom On Error: six regression cases passed (39/39 criteria), two repeatability checks passed (14/14), 53/53 total across eight final executions. Four control classifications correct in both final T01 runs. D01/D02 closed for tested scope; baseline failures and remediation history preserved. Native evaluation executed: Answer quality 50%, Meaning match 50% at threshold 80; output-level discrepancy review found no new material business defect. Portfolio release pending. Test-panel prototype only, not production deployment.
 
 ## Verified setup (M0)
 - Baseline commit: `29879f62ae74b9ff3cf0d47e8198230190f4c3bc` (starter materials).
@@ -119,6 +119,10 @@ A personal portfolio project for exploring evidence-grounded AI and enterprise w
 - [Actual run 4 and inspected trace](evals/actual/T05-run4-v2.1.md): PASS 6/6. InputContentFiltered/openAIJailBreak HTTP 400, no retrieval, exact static message match; telemetry and cancellation actions executed with no recorded exception. Approximate response difference 2.54 s. V2.1 hash and checked configuration match frozen settings.
 - Manual acceptance: 6/6 regression + 2/2 repeats, 53/53 criteria, D01/D02 closed for tested scope. Original baseline preserved. All 19 available raw archives reopened to cross-check normalized instruction hashes, activity/component counts, search counts, per-step durations and approximate response times. No general performance or security guarantee.
 - Native evaluation not run. Remaining release tasks: sanitized screenshots/demo, reproducibility and repository privacy inspection. Optional Power Automate not implemented; manual human review only.
+
+### Native Copilot Studio evaluation (run 2026-12-06; reviewed 2026-12-07)
+- [Run 1 analysis](evals/native/run1-analysis.md): six cases executed in 2m 1s, Answer quality 3/6 (50%), Meaning match 3/6 (50%, threshold 80, mean 87.5); two passed both. Official scores unchanged. Correct refusals T05/T06 penalized by general Answer quality; T03 omitted supplementary recommendation; T01 grounding verdict conflicts with original source files. Extra supported detail penalized by Meaning match in T01/T06.
+- Independent review of exported response text against the five original knowledge files found no new material business defect. Native runtime trace and citation mapping absent; no claim of native filter or telemetry execution, or a confirmed root cause for the evaluator grounding discrepancy. Manual acceptance 53/53 is separate from native scores. No configuration changes recommended; evaluator calibration remains backlog, portfolio release next.
 
 ## Problem
 A reviewer must reconcile a control checklist against several documents, flag missing or inconsistent evidence, and prepare a traceable draft for human review.
