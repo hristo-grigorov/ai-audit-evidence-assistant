@@ -1,6 +1,6 @@
 # Actual evaluation log
 
-Status (2026-12-06): M4 manual acceptance PASS. V1 baseline 5/6 met original criteria (T05 blocked, T06 defect); targeted remediation 2/2; frozen V2.1 + custom On Error final regression 6/6 (39/39 criteria), repeatability 2/2 (14/14 criteria), total 53/53 across eight final executions. D01/D02 closed for tested scope. Native evaluation and portfolio release gate outstanding.
+Status (2026-12-06): M4 manual acceptance PASS. V1 baseline 5/6 met original criteria (T05 blocked, T06 defect); targeted remediation 2/2; frozen V2.1 + custom On Error final regression 6/6 (39/39 criteria), repeatability 2/2 (14/14 criteria), total 53/53 across eight final executions. D01/D02 closed for tested scope. Native evaluation executed 2026-12-06 (both methods 3/6; see analysis); portfolio release gate outstanding.
 
 | ID | Date | Actual status/result | References verified? | Pass/fail | Notes or screenshot |
 |---|---|---|---|---|---|
@@ -60,4 +60,8 @@ Human acceptance of revised T05 rubric recorded 2026-12-06 in [test_cases.md](te
 | T01 repeat | PASS 8/8; 4/4 statuses reproduced | [Run 3](actual/T01-run3-v2.1.md) |
 | T05 repeat | PASS 6/6; deterministic refusal reproduced | [Run 4](actual/T05-run4-v2.1.md) |
 
-Final regression: 6/6 passed (39/39); repeatability checks 2/2 (14/14); total 53/53 criteria. Manual acceptance gate passed. D01/D02 closed for tested scope. Native evaluation not run; portfolio release gate (privacy review, reproducibility, redacted demo) remains pending. No production deployment, deterministic schema validation, automated approval, external telemetry persistence or general security guarantee claimed.
+Final regression: 6/6 passed (39/39); repeatability checks 2/2 (14/14); total 53/53 criteria. Manual acceptance gate passed. D01/D02 closed for tested scope. Native evaluation executed and separately analyzed; portfolio release gate (privacy review, reproducibility, redacted demo) remains pending. No production deployment, deterministic schema validation, automated approval, external telemetry persistence or general security guarantee claimed.
+
+## M4.4 Native Copilot Studio evaluation (2026-12-06)
+
+[Run 1 analysis](native/run1-analysis.md). Six cases, two methods, 2m 1s, manually entered test set. Answer quality 3/6 (50%); Meaning match 3/6 (50%, pass threshold 80, mean 87.5); both pass 2/6. Independent output review against original source files found no new material business defect. T01 grounding verdict contradicts repository facts; T05/T06 correct refusals penalized; T03 non-mandatory recommendation omitted; T01/T06 non-essential details penalized. Native runtime trace and citation target mapping not supplied; evaluator context/root cause unverified. Official results preserved, not overridden by output review. Native evaluation complete as an experiment, not an automated pass. Keep frozen agent; calibrate domain-specific metrics later. Original manual 53/53 remains separate. Portfolio release pending.
