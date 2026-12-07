@@ -1,8 +1,8 @@
 # AI Audit Evidence Review Assistant
 
-**Applied AI for evidence-grounded internal controls review · Microsoft Copilot Studio**
+**Enterprise Applied AI · Evidence-grounded agents · Human-in-the-loop workflows**
 
-I built an AI agent that reconciles a control checklist with supporting records and produces cited, actionable draft findings for human review. It identifies missing evidence, approval exceptions and conflicting records without making autonomous audit decisions.
+I built and tested a Microsoft Copilot Studio agent that reconciles a control checklist with supporting records and produces cited, actionable draft findings for human review. It identifies missing evidence, approval exceptions and conflicting records without making autonomous audit decisions.
 
 **Business value:** reduce manual evidence-reconciliation effort, make findings traceable to their sources, and focus reviewers on issues requiring judgment. These benefits are design objectives, not measured productivity savings.
 
@@ -17,6 +17,25 @@ I built an AI agent that reconciles a control checklist with supporting records 
 [Architecture](docs/architecture.md) · [Reproduce the MVP](docs/setup.md) · [Actual security refusal](evals/actual/T05-run4-v2.1.md) · [Native evaluation analysis](evals/native/run1-analysis.md)
 
 > Independent portfolio prototype using fictional evidence. Tested in Copilot Studio's test panel; not a production deployment or a substitute for professional audit judgment.
+
+## What I implemented
+
+- Translated a fictional reviewer workflow into product requirements, a synthetic evidence package and measurable acceptance tests.
+- Configured Copilot Studio, Dataverse-backed knowledge retrieval and versioned grounding instructions.
+- Implemented a deterministic Power Fx / YAML error handler, retaining managed security filtering.
+- Ran manual and native evaluations, inspected runtime traces and source references, and iterated on two observed defects.
+
+I used AI assistance for design, review and documentation; personally configured the agent and error topic, executed tests and reviewed the evidence.
+
+## Workflow transformation
+
+| Conventional manual review | AI-assisted review |
+|---|---|
+| Read requirements and locate supporting records | Request a package review; agent retrieves relevant sources |
+| Reconcile evidence and draft findings | Agent classifies evidence, cites source lines and suggests follow-up |
+| Verify findings and exercise professional judgment | Reviewer verifies cited evidence, resolves exceptions and makes decisions |
+
+The intended shift is from searching and drafting toward verification and judgment. No measured time savings or external user-adoption results are claimed.
 
 ## What the agent delivers
 
@@ -51,6 +70,15 @@ flowchart TD
 
 The agent combines generative evidence reasoning with deterministic error handling. Scope validation and finding format are instruction-based, not programmatically enforced. [Architecture and trust boundaries](docs/architecture.md).
 
+<details>
+<summary>Implementation screenshot: knowledge ingestion recovered</summary>
+
+![Actual Copilot Studio knowledge source readiness during ingestion recovery](assets/knowledge-ready.webp)
+
+*December 4 development capture. Five original TXT files and a temporary diagnostic DOCX became Ready. The DOCX was removed before the grounded tests; the final configuration used five TXT files. Personal metadata is redacted.*
+
+</details>
+
 ## Engineering decisions
 
 - **Grounding:** versioned synthetic checklist and evidence, exact document/line references, web and general model knowledge disabled in the tested configuration.
@@ -68,6 +96,19 @@ The agent combines generative evidence reasoning with deterministic error handli
 | Native Meaning match | 3/6 (50%; pass score 80) |
 
 The native evaluator penalized correct security/scope refusals and reported a grounding discrepancy contradicted by the original source records. An independent output-level comparison found no new material business defect; native retrieval traces and evaluator context were unavailable. The automated scores are preserved, not treated as passes. [Detailed analysis](evals/native/run1-analysis.md).
+
+![Actual native evaluation dashboard: all six cases executed, 50% Answer quality and 50% Meaning match](assets/native-evaluation-results.webp)
+
+*Actual Copilot Studio evaluation run, December 6. Cropped/redacted to exclude account and environment identifiers. Both automated scores are retained.*
+
+<details>
+<summary>Native evaluation setup: six prompts and expected responses</summary>
+
+![Actual single-response evaluation configuration, Answer quality and Meaning match threshold 80](assets/native-evaluation-setup.webp)
+
+*Actual test set configuration before execution. See the [reference answers](evals/native/test-set-v2.1.csv).*
+
+</details>
 
 These results apply to a small synthetic package, not general accuracy or production reliability.
 
