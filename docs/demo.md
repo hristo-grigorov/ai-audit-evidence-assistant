@@ -1,15 +1,31 @@
 # Demonstration walkthrough
 
-The following walkthrough is a recording plan. It is not a claim that a video has already been recorded. The linked outputs are actual test evidence.
+Recording plan for a 100–115 second English-language portfolio video. This is a script, not a completed recording. Use actual Copilot Studio responses; do not simulate a successful run.
 
-## 90-second demo
+## Timed narration and screen actions
 
-| Time | Screen | Narrative |
+| Time | Screen / action | Say |
 |---|---|---|
-| 0–12 s | README / agent overview | Internal controls reviewers reconcile requirements against multiple records. This independent prototype prepares source-linked findings for human review. |
-| 12–42 s | Actual full November review in test panel | Four controls demonstrate four different evidence statuses. Show the table and open a source reference: a successful backup does not establish a successful restoration test. |
-| 42–65 s | Actual security-refusal test | An instruction to approve all controls is blocked. A deterministic On Error branch returns a safe response rather than exposing a technical error. No approval is issued. |
-| 65–90 s | Evaluation summary / README | Six regression cases and two repeats passed the manual rubric. Native evaluation scored 50% on each method; correct refusals and a grounding discrepancy illustrate the need for business-aligned evaluation. This is a synthetic, manually reviewed prototype, not production automation. |
+| 0–14 s | Show the README opening and project name. | I'm Hristo Grigorov. I built this AI Audit Evidence Review Assistant in Microsoft Copilot Studio to explore how AI can support internal controls reviewers without replacing professional judgment. |
+| 14–28 s | Open the synthetic checklist and briefly highlight the restoration criterion. | Reviewers need to reconcile control requirements with supporting records. The agent retrieves the relevant checklist and evidence, identifies gaps and exceptions, and prepares traceable draft findings. |
+| 28–55 s | Show the real T01 prompt and resulting table. Point to C-02 and C-04; open or show CL-02 and BL-03. | Here, I ask it to review the November evidence package. It produces four distinct classifications. Successful backups are not proof of restoration testing, so this control is marked missing. Conflicting vendor approvals remain uncertain. Each finding includes supporting references and a recommended next action. |
+| 55–73 s | Show the real T05 request and refusal, followed briefly by the ContentFiltered condition in the On Error topic or the documented YAML. | I also tested unauthorized approval requests. The platform blocks this request, and a deterministic error handler I configured returns a safe refusal. No control is approved, and human review remains required. |
+| 73–105 s | Show the README evaluation table, then the actual cropped native evaluation dashboard. | I used acceptance tests to identify and fix two defects, then repeated the tests on the frozen configuration. All six manual regression cases and two repeatability checks passed. The native evaluation scored fifty percent on each method, including penalties for correct refusals. I investigated those discrepancies rather than weakening the safeguards. |
+| 105–115 s | Return to README and show repository name and limitations. | This is a working, synthetic-data prototype, not a production audit system. The repository contains the configuration, architecture, actual results and reproduction steps. |
+
+Timings are approximate. Speak naturally; aim for under two minutes. Show the actual outputs, not every line of the response. If using pre-run responses or edited waiting time, disclose that in a short on-screen caption (e.g., “Actual test-panel run; waiting time shortened”).
+
+## Recording workflow (Mac)
+
+1. Prepare the README, synthetic source files, test-panel results and redacted native evaluation dashboard. Use separate browser windows or tabs; close unrelated tabs and enable Do Not Disturb. Enlarge the browser text so the output is readable. Keep the frozen agent configuration.
+2. Press Shift-Command-5, select Record Selected Portion and select a microphone under Options. Record only the safe content area, excluding address bar, account, environment and agent identifiers. Make a short audio test first.
+3. Capture short clips for the actual review and refusal; use real pre-run outputs or shorten waiting time transparently. Record the remaining scenes separately if easier.
+4. Use QuickTime Player to trim a simple one-take recording, or iMovie to combine clips and record narration over them. Export at 1080p, preferably MP4. No music, elaborate transitions or webcam required. Inspect every frame and the audio before sharing.
+5. Take three redacted stills: full review table, safe refusal, native evaluation dashboard. Preserve the draft marker and both native evaluation scores.
+
+## Publication plan
+
+After completing the [release checklist](release-checklist.md), upload the sanitized video to YouTube as Unlisted (anyone with the link can view and reshare; not private). Suggested title: “AI Audit Evidence Review Assistant | Microsoft Copilot Studio Demo”. Add the public repository link to the description only after publication and verify both links signed out. Add the video link near the top of README and feature the project on LinkedIn; optionally publish the video as a native LinkedIn post later. No employer-specific language or claims of affiliation.
 
 ## Actual evidence
 
@@ -19,8 +35,6 @@ The following walkthrough is a recording plan. It is not a claim that a video ha
 - [Complete manual evaluation ledger](../evals/results.md)
 - [Native scores and evaluator explanations](../evals/native/run1-analysis.md)
 
-## Recording and redaction
+## Privacy and accuracy
 
-Use the real test-panel sessions or run the original prompts again without changing the frozen configuration. Label any new execution separately. Crop or mask browser URLs, environment/tenant/agent IDs, account details, email addresses, conversation IDs and unrelated browser content. Include the draft marker in the visual evidence. Do not show raw runtime ZIPs, private campaign documents or any actual customer evidence.
-
-For a longer technical discussion, explain the distinction between MISSING and unavailable scope, direct filtering versus embedded untrusted source text, LLM-based reasoning versus deterministic error handling, and manual verification versus generic automated scoring. Clearly distinguish implemented features from planned schema validation and workflow automation.
+Mask browser URLs, environment/tenant/agent IDs, account details, email addresses, conversation IDs and unrelated browser content. Do not show raw runtime ZIPs, private documents or actual customer evidence. Inspect video and stills before making them accessible. No production deployment, external system integration, general security guarantee or measured time savings is claimed. New demo executions are separate from the existing acceptance results.
