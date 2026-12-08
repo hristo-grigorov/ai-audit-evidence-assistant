@@ -1,6 +1,6 @@
 # Portfolio release checklist
 
-Status (2026-12-08): documentation and genuine visual evidence ready; local history screening completed; owner privacy decision and public release pending. A narrated video is optional for V1.0 and deferred to a subsequent portfolio update.
+Status (2026-12-08): documentation and genuine visual evidence ready; local history screening completed; owner privacy decision accepted; local diagnostic file removal reported; final synchronization and public release pending. A narrated video is optional for V1.0 and deferred to a subsequent portfolio update.
 
 ## Completed
 
@@ -20,15 +20,15 @@ Evidence: owner-supplied terminal output from an authenticated local clone synch
 | Gitleaks directory scan | No leaks found |
 | Targeted historical text search for private campaign and environment URL patterns | No matches returned |
 | Historical filename inventory | Expected source, documentation, sanitized records and image files; no raw runtime archives |
-| Author/committer identities | Both GitHub noreply and a personal email observed; owner decision pending |
-| Working tree | One untracked diagnostic DOCX, not present in historical filename inventory; move outside repository before release |
+| Author/committer identities | Both GitHub noreply and a personal email observed; owner explicitly accepts historical email exposure (2026-12-08); preserve history |
+| Working tree | One untracked diagnostic DOCX, absent from historical filename inventory; owner reports removal on 2026-12-08; clean working tree verification pending |
 
 These are limited checks of the available local refs, file inventory and selected scanner rules. They are not a comprehensive security audit, do not establish that all possible secrets or image metadata are absent, and do not inspect every possible server-side ref. Do not commit the private terminal output or the personal email address.
 
 ## Required before switching visibility
 
-- Owner decides whether historical personal email exposure is acceptable. If not, agree on a controlled metadata-history remediation plan before rewriting anything; existing commit hashes and links may change. Configure a GitHub noreply address for future local commits.
-- Move the local diagnostic DOCX outside the working tree and verify a clean status. Synchronize any final documentation updates; rerun the redacted scans against the release candidate.
+- Owner accepts historical personal email exposure; no history rewrite needed. GitHub noreply is recommended for future local commits; local configuration not independently verified.
+- Owner reports removing the diagnostic DOCX. Verify a clean working tree, synchronize final documentation updates, and rerun redacted scans against the release candidate.
 - Confirm final README, screenshots and public-facing material are appropriate to share; decide separately whether a license is desired.
 - With explicit owner approval, change repository visibility and verify README, images and evidence links from a signed-out browser. Do not publish a live agent just to demonstrate the prototype.
 - Record the final release version and milestone disposition.
