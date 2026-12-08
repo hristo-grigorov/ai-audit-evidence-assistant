@@ -1,5 +1,7 @@
 # AI Audit Evidence Review Assistant
 
+![AI Audit Evidence Review — Grounded findings. Human decisions. Microsoft Copilot Studio: evidence, AI review, human review.](assets/ai-audit-evidence-review-hero.webp)
+
 **Enterprise Applied AI · Evidence-grounded agents · Human-in-the-loop workflows**
 
 I built and tested a Microsoft Copilot Studio agent that reconciles a control checklist with supporting records and produces cited, actionable draft findings for human review. It identifies missing evidence, approval exceptions and conflicting records without making autonomous audit decisions.
